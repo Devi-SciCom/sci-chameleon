@@ -1,5 +1,49 @@
 [
   {
+    "id": "parkinson",
+    "topic": "Health",
+    "visual": "Cells & proteins",
+    "date": "30 Dec 2026",
+    "dateType": "Published online",
+    "institution": "Indian Institute of Science (IISc), Bengaluru",
+    "institutions": [
+      {
+        "name": "Indian Institute of Science",
+        "url": "https://iisc.ac.in/"
+      },
+      {
+        "name": "Department of Biochemistry, IISc",
+        "url": "https://biochem.iisc.ac.in/"
+      }
+    ],
+    "journal": "Nature Communications",
+    "first": "Sakshi Dewasthale",
+    "firstRole": "",
+    "title": "A new clue to how cells clear Parkinson’s-linked protein clumps",
+    "summary": "IISc researchers identified a protein-modifying enzyme that also helps disassemble clusters of alpha-synuclein.",
+    "finding": "Using yeast and mammalian cells, researchers found that Hmt1 and its human counterpart PRMT1 can assist with disassembling alpha-synuclein aggregates, helping the cell direct them towards degradation.",
+    "lab": null,
+    "press": [
+      {
+        "outlet": "Phys.org",
+        "url": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html"
+      },
+      {
+        "outlet": "NewsBytes",
+        "url": "https://www.newsbytesapp.com/news/science/iisc-bengaluru-finds-enzyme-breaks-parkinsons-protein-clumps-in-cells/tldr"
+      }
+    ],
+    "support": "Department of Biotechnology, Indian Council of Medical Research and DST-FIST, Government of India; IISc for infrastructure. Sakshi Dewasthale is supported by CSIR.",
+    "doi": "10.1038/s41467-026-80655-w",
+    "source": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
+    "slug": "parkinsons-protein-clumps-enzyme-iisc",
+    "posted": "2026-12-29",
+    "clever": "Inside our cells, some proteins can clump together, and alpha-synuclein is one of them. Cells have their own clean-up systems for breaking such clumps down. The team found that an enzyme known for a different job, adding small chemical tags to other proteins, also helps pull these clumps apart so the cell can dispose of them. They saw this with the yeast enzyme Hmt1 and with its human counterpart, PRMT1, in mammalian cells. Surprisingly, the enzyme did not need its usual tagging activity to do this. Versions with that activity switched off worked as well or better, and so did drugs that block it. Finding the same role in such different organisms suggests it may be a basic part of how cells work.",
+    "everyday": "Clumps of alpha-synuclein are linked to Parkinson’s disease, which affects movement and millions of people worldwide. Knowing how cells naturally clear these clumps could help researchers look for ways to support that process in future. However, this is basic research in cells. It does not show that a treatment based on this enzyme would work in people with Parkinson’s disease.",
+    "cardLab": "Purusharth I. Rajyaguru",
+    "team": "Purusharth I. Rajyaguru’s lab, Department of Biochemistry, Indian Institute of Science (corresponding author), with Gaurav Srivastava."
+  },
+  {
     "id": "macrocycle",
     "topic": "Chemistry",
     "visual": "Light & catalysis",
@@ -103,48 +147,106 @@
     "cardLab": "Prof. Debabrata Maiti"
   },
   {
-    "id": "parkinson",
-    "topic": "Health",
-    "visual": "Cells & proteins",
-    "date": "30 Dec 2026",
+    "id": "monkeys",
+    "topic": "Biology",
+    "visual": "Brain & vision",
+    "date": "15 Dec 2026",
     "dateType": "Published online",
     "institution": "Indian Institute of Science (IISc), Bengaluru",
     "institutions": [
       {
         "name": "Indian Institute of Science",
         "url": "https://iisc.ac.in/"
-      },
-      {
-        "name": "Department of Biochemistry, IISc",
-        "url": "https://biochem.iisc.ac.in/"
       }
     ],
-    "journal": "Nature Communications",
-    "first": "Sakshi Dewasthale",
-    "firstRole": "",
-    "title": "A new clue to how cells clear Parkinson’s-linked protein clumps",
-    "summary": "IISc researchers identified a protein-modifying enzyme that also helps disassemble clusters of alpha-synuclein.",
-    "finding": "Using yeast and mammalian cells, researchers found that Hmt1 and its human counterpart PRMT1 can assist with disassembling alpha-synuclein aggregates, helping the cell direct them towards degradation.",
+    "journal": "eLife",
+    "doi": "10.7554/eLife.110743",
+    "source": "https://doi.org/10.7554/eLife.110743",
+    "title": "Monkeys see much like we do, with a few telling differences",
+    "summary": "IISc neuroscientists compared monkeys and humans on the same visual tasks and found shared ways of seeing, along with clear differences.",
+    "finding": "The team trained bonnet macaques on one general task: spotting the odd image out among natural pictures. They then tested the monkeys on carefully designed image sets and compared them with humans doing the same task. Like humans, the monkeys judged how similar objects are in the same way, followed Weber’s law, by which a difference is easier to notice when it is large compared with what is being compared, and mentally filled in hidden parts of objects. However, unlike humans, they did not confuse mirror images, and they did not see the overall shape before the details.",
+    "clever": "Earlier studies usually trained monkeys for long periods on one specific test, and that training may itself have changed how they see. Here, the monkeys learned a single, simple game and were then tested on many effects at once, rather like one general eye test in place of many specialised ones. This makes it the first broad side-by-side comparison of how monkeys and humans perceive images.",
+    "everyday": "Monkeys are widely used as models for human vision. Knowing where their vision matches ours, and where it does not, helps scientists judge which questions about human sight monkey studies can answer well. However, the study tested a set of visual effects in one species, the bonnet macaque, so other aspects of perception may differ.",
     "lab": null,
-    "press": [
+    "team": "S. P. Arun’s lab, Centre for Neuroscience, Indian Institute of Science, Bengaluru (corresponding author).",
+    "first": "Thomas Cherian",
+    "firstRole": "Centre for Neuroscience, IISc",
+    "press": [],
+    "support": "",
+    "slug": "monkeys-human-vision-iisc",
+    "posted": "2026-12-30",
+    "cardLab": "S. P. Arun"
+  },
+  {
+    "id": "quiescence",
+    "topic": "Biology",
+    "visual": "Cells & DNA",
+    "date": "11 Dec 2026",
+    "dateType": "Published online",
+    "institution": "CSIR-Centre for Cellular and Molecular Biology (CCMB), Hyderabad",
+    "institutions": [
       {
-        "outlet": "Phys.org",
-        "url": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html"
+        "name": "CSIR-CCMB",
+        "url": "https://www.ccmb.res.in/"
       },
       {
-        "outlet": "NewsBytes",
-        "url": "https://www.newsbytesapp.com/news/science/iisc-bengaluru-finds-enzyme-breaks-parkinsons-protein-clumps-in-cells/tldr"
+        "name": "IISER Tirupati",
+        "url": "https://www.iisertirupati.ac.in/"
       }
     ],
-    "support": "Department of Biotechnology, Indian Council of Medical Research and DST-FIST, Government of India; IISc for infrastructure. Sakshi Dewasthale is supported by CSIR.",
-    "doi": "10.1038/s41467-026-80655-w",
-    "source": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
-    "slug": "parkinsons-protein-clumps-enzyme-iisc",
-    "posted": "2026-12-29",
-    "clever": "Inside our cells, some proteins can clump together, and alpha-synuclein is one of them. Cells have their own clean-up systems for breaking such clumps down. The team found that an enzyme known for a different job, adding small chemical tags to other proteins, also helps pull these clumps apart so the cell can dispose of them. They saw this with the yeast enzyme Hmt1 and with its human counterpart, PRMT1, in mammalian cells. Surprisingly, the enzyme did not need its usual tagging activity to do this. Versions with that activity switched off worked as well or better, and so did drugs that block it. Finding the same role in such different organisms suggests it may be a basic part of how cells work.",
-    "everyday": "Clumps of alpha-synuclein are linked to Parkinson’s disease, which affects movement and millions of people worldwide. Knowing how cells naturally clear these clumps could help researchers look for ways to support that process in future. However, this is basic research in cells. It does not show that a treatment based on this enzyme would work in people with Parkinson’s disease.",
-    "cardLab": "Purusharth I. Rajyaguru",
-    "team": "Purusharth I. Rajyaguru’s lab, Department of Biochemistry, Indian Institute of Science (corresponding author), with Gaurav Srivastava."
+    "journal": "Science Advances",
+    "doi": "10.1126/sciadv.aei0720",
+    "source": "https://doi.org/10.1126/sciadv.aei0720",
+    "title": "How resting cells keep their DNA in order for the day they divide again",
+    "summary": "Scientists at CCMB Hyderabad found that resting yeast cells must keep stopping gene reading at the right places, or their packed DNA slowly loses its shape and later cell division goes wrong.",
+    "finding": "The team studied fission yeast cells in quiescence, a resting state in which cells stop dividing but stay ready to start again. They found that a protein called Ppn1 must keep enforcing the end points of gene reading, known as transcription termination. Without it, the reading machinery pushed aside cohesin, a ring-shaped protein that helps hold packed DNA in shape. The DNA structure slowly eroded, and when the cells began dividing again, many ended up with the wrong number of chromosomes and died. A short burst of Ppn1 restored normal division.",
+    "clever": "Resting cells are often thought of as simply switched off. This study shows that they keep doing quiet maintenance work. Picture a library at night: the doors are closed, but someone still has to stop books being pulled off the shelves, or the order is lost by morning. Here, Ppn1 makes sure gene reading stops where it should, so it does not knock out the rings that keep DNA neatly folded. The team traced this job to one small, flexible part of the protein. They also showed that the damage could be reversed rather than being permanent.",
+    "everyday": "Many cells in our bodies, such as those that repair tissues, spend long periods resting before they divide again. If they then divide with the wrong number of chromosomes, the new cells can be faulty or die. The authors suggest that this kind of stress on DNA organisation may set a limit on how long resting cells stay healthy. However, the work was done in yeast, and it is not yet known whether the same safeguard works in the same way in human cells.",
+    "lab": null,
+    "team": "Venkata R. Chalamcharla’s lab, CSIR-Centre for Cellular and Molecular Biology, Hyderabad (senior author), with Sreenivas Chavali’s group at IISER Tirupati.",
+    "first": "Annapoorna K. Prashanth",
+    "firstRole": "CSIR-CCMB and AcSIR",
+    "press": [],
+    "support": "",
+    "slug": "resting-cells-dna-order-ccmb",
+    "posted": "2026-12-30",
+    "cardLab": "Venkata R. Chalamcharla"
+  },
+  {
+    "id": "ladakh",
+    "topic": "Biology",
+    "visual": "People & history",
+    "date": "11 Dec 2026",
+    "dateType": "Published online",
+    "institution": "Birbal Sahni Institute of Palaeosciences (BSIP), Lucknow",
+    "institutions": [
+      {
+        "name": "BSIP Lucknow",
+        "url": "https://www.bsip.res.in/"
+      },
+      {
+        "name": "University of Chicago",
+        "url": "https://www.uchicago.edu/"
+      }
+    ],
+    "journal": "Science Advances",
+    "doi": "10.1126/sciadv.aeh9008",
+    "source": "https://doi.org/10.1126/sciadv.aeh9008",
+    "title": "Ancient DNA from Ladakh shows the Himalayas as an early meeting point of peoples",
+    "summary": "Genomes from seven people who lived in Ladakh over 1,300 years show mixed South Asian, Tibetan and Inner Asian ancestry, with one mix that may date back to the Iron Age.",
+    "finding": "The team read genome-wide DNA from the remains of seven people from Ladakh, who lived between about 532 CE and the 19th century. People from the middle of the first millennium CE carried mixed ancestry from South Asian, Tibetan and Inner Asian sources, in different proportions. Dating the mixing suggests that one such mix formed around 2,000 to 2,700 years ago, during the Iron Age. A later individual matched a genetic pattern already known from the northern Himalayas.",
+    "clever": "Ancient DNA from South Asia is scarce, so every genome adds a great deal. Each person’s genome is a little like a family recipe handed down through generations, with ingredients from different kitchens. By measuring how finely those ingredients are mixed, scientists can estimate when two groups first came together. The team also found northern South Asian ancestry in high-altitude Ladakh earlier than was previously known, extending the known range of these populations.",
+    "everyday": "Ladakh sits on old routes between South Asia, Tibet and Central Asia. These genomes give direct evidence of how people moved and mixed there over many centuries, adding to what archaeology and old chronicles tell us. However, the study is based on seven individuals, so it offers a first glimpse rather than a complete history of the region.",
+    "lab": null,
+    "team": "Niraj Rai’s group, Birbal Sahni Institute of Palaeosciences (BSIP), Lucknow, with Maanasa Raghavan, University of Chicago (senior author), and colleagues from the Archaeological Survey of India and Eliezer Joldan Memorial College, Leh.",
+    "first": "Niraj Rai",
+    "firstRole": "BSIP Lucknow",
+    "press": [],
+    "support": "",
+    "slug": "ancient-dna-ladakh-himalayas-bsip",
+    "posted": "2026-12-30",
+    "cardLab": "Maanasa Raghavan",
+    "cardLabLabel": "Senior author"
   },
   {
     "id": "cloud",

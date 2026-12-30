@@ -138,6 +138,7 @@ THEMES = {
     'Health':      ('#a63d24', '#c9512d', '#d9822a', '#00a99a', '#ffffff', '#f5a800'),
     'Environment': ('#2a6e2e', '#3f8f33', '#00a99a', '#f5a800', '#3d2c05', '#ff6b3d'),
     'Physics':     ('#1d4a86', '#2a68ad', '#00a99a', '#f5a800', '#3d2c05', '#ff6b3d'),
+    'Biology':     ('#4a3a8c', '#6a4fa8', '#00a99a', '#f5a800', '#3d2c05', '#ff6b3d'),
 }
 def card_people(x):
     out = []
