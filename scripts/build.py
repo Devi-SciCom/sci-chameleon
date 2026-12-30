@@ -28,14 +28,14 @@ def link(u, t):
 # ---------- homepage ----------
 def card(x):
     return (f'<article class="story"><div class="story-top" aria-hidden="true">{E(x["visual"])}</div><div class="story-body">'
-            f'<span class="topic">{E(x["topic"])}</span><p class="meta">{label(x)}{E(x["date"])} · {E(x["journal"])}</p>'
-            f'<h3><a class="title-link" href="/stories/{x["slug"]}/">{E(x["title"])}</a></h3><div class="meta">{E(x["institution"])}</div>'
+            f'<span class="topic">{E(x["topic"])}</span><p class="meta">{label(x)}{E(x["date"])} · <span class="jn">{E(x["journal"])}</span></p>'
+            f'<h3><a class="title-link" href="/stories/{x["slug"]}/">{E(x["title"])}</a></h3><div class="meta inst">{E(x["institution"])}</div>'
             f'<p>{E(x["summary"])}</p><a class="read" href="/stories/{x["slug"]}/">Read the research story</a></div></article>')
 
 def feature(x):
     return (f'<div class="feature-visual" aria-hidden="true"><div class="visual-text">{E(x["visual"])}<small>{E(x["topic"])} · research spotlight</small></div></div>'
             f'<div class="feature-content"><span class="topic">Featured research · {E(x["topic"])}</span>'
-            f'<p class="meta">{"Published " if x["dateType"]=="Published online" else ""}{E(x["date"])} · {E(x["journal"])}</p>'
+            f'<p class="meta">{"Published " if x["dateType"]=="Published online" else ""}{E(x["date"])} · <span class="jn">{E(x["journal"])}</span></p>'
             f'<h2>{E(x["title"])}</h2><p>{E(x["summary"])}</p><a class="button" href="/stories/{x["slug"]}/">Read the research story</a></div>')
 
 feat = next((x for x in stories if x.get('featured')), stories[0])
