@@ -27,7 +27,8 @@
     "slug": "ring-molecule-light-catalyst-iit-jammu",
     "posted": "2026-12-30",
     "clever": "Chemists usually build a catalyst step by step. Here, the molecule did much of the work itself. Once two electrons were taken away, it rearranged its own structure into something new and stable, a little like a folded paper shape that springs into a different form when one corner is pulled. The lopsided design, with one distinct reactive spot, was new for this family of molecules. The rebuilt molecule can take up and release electrons in five separate steps, which is unusual and useful for a catalyst.",
-    "everyday": "Many things we use, from medicines to dyes, are made through chemical reactions that need heat or expensive metals. Catalysts that run on ordinary visible light, like this one, could make some of that chemistry cleaner and less energy-hungry. Benzylamines, the molecules joined in this study, are common building blocks in chemistry. However, the catalyst was tested on one type of reaction in the laboratory. It is not yet known whether it works for other reactions, or at larger scale."
+    "everyday": "Many things we use, from medicines to dyes, are made through chemical reactions that need heat or expensive metals. Catalysts that run on ordinary visible light, like this one, could make some of that chemistry cleaner and less energy-hungry. Benzylamines, the molecules joined in this study, are common building blocks in chemistry. However, the catalyst was tested on one type of reaction in the laboratory. It is not yet known whether it works for other reactions, or at larger scale.",
+    "cardLab": "Subhas Samanta’s group"
   },
   {
     "id": "nitrate",
@@ -63,7 +64,8 @@
     "slug": "nitrate-to-ammonia-catalyst-iiser-kolkata",
     "posted": "2026-12-30",
     "clever": "Catalysts that do this job often rely on metals, which can be scarce or expensive. This one is made only from carbon-based molecules. Picture a honeycomb with millions of identical tiny rooms, where the reaction happens. The team found that controlling how much water gets into those rooms mattered as much as the chemistry of the walls. Getting that balance right meant more of the electricity went into making ammonia.",
-    "everyday": "Nitrate washes into rivers and wells from farm fertiliser and sewage, and high levels in drinking water are a health concern. Ammonia, on the other hand, is the starting point for most fertilisers, and making it today takes a lot of energy. A material like this could one day help clean polluted water and turn the pollutant into something useful at the same time. However, these results come from small laboratory tests. It is not yet known whether the material works in real wastewater, at larger scale and over long periods."
+    "everyday": "Nitrate washes into rivers and wells from farm fertiliser and sewage, and high levels in drinking water are a health concern. Ammonia, on the other hand, is the starting point for most fertilisers, and making it today takes a lot of energy. A material like this could one day help clean polluted water and turn the pollutant into something useful at the same time. However, these results come from small laboratory tests. It is not yet known whether the material works in real wastewater, at larger scale and over long periods.",
+    "cardLab": "Prof. Rahul Banerjee"
   },
   {
     "id": "amide",
@@ -97,14 +99,15 @@
     "slug": "light-driven-amide-synthesis-iit-bombay",
     "posted": "2026-12-30",
     "clever": "Making these molecules usually takes several steps, or uses carbon monoxide, a toxic gas. Here, light gives the palladium catalyst the extra push it needs, so the whole job happens in one step at room temperature. Think of the light as a switch that lets the catalyst do something it could not manage alone. The method also controls the shape of the product well. This matters because two molecules made of the same atoms but arranged differently can behave very differently.",
-    "everyday": "Amide groups appear in many medicines and other useful materials. A simpler route that avoids toxic gas and works at room temperature could make some of these molecules safer and easier to produce. The study also brings university and industry chemists together, through a co-author at BASF Chemicals India. However, the strong control over product shape was shown mainly for one type of starting material. Making specific medicines this way at industrial scale has not yet been shown."
+    "everyday": "Amide groups appear in many medicines and other useful materials. A simpler route that avoids toxic gas and works at room temperature could make some of these molecules safer and easier to produce. The study also brings university and industry chemists together, through a co-author at BASF Chemicals India. However, the strong control over product shape was shown mainly for one type of starting material. Making specific medicines this way at industrial scale has not yet been shown.",
+    "cardLab": "Prof. Debabrata Maiti"
   },
   {
     "id": "parkinson",
     "topic": "Health",
     "visual": "Cells & proteins",
-    "date": "22 Dec 2026",
-    "dateType": "Institutional news date",
+    "date": "30 Dec 2026",
+    "dateType": "Published online",
     "institution": "Indian Institute of Science (IISc), Bengaluru",
     "institutions": [
       {
@@ -133,13 +136,15 @@
         "url": "https://www.newsbytesapp.com/news/science/iisc-bengaluru-finds-enzyme-breaks-parkinsons-protein-clumps-in-cells/tldr"
       }
     ],
-    "support": "",
+    "support": "Department of Biotechnology, Indian Council of Medical Research and DST-FIST, Government of India; IISc for infrastructure. Sakshi Dewasthale is supported by CSIR.",
     "doi": "10.1038/s41467-026-80655-w",
     "source": "https://phys.org/news/2026-12-enzyme-tags-proteins-toxic-clumps.html",
     "slug": "parkinsons-protein-clumps-enzyme-iisc",
     "posted": "2026-12-29",
-    "clever": "Inside our cells, some proteins can clump together, and alpha-synuclein is one of them. Cells have their own clean-up systems for breaking such clumps down. The team found that an enzyme known for a different job, adding small chemical tags to other proteins, also helps pull these clumps apart so the cell can dispose of them. They saw this with the yeast enzyme Hmt1 and with its human counterpart, PRMT1, in mammalian cells. Finding the same role in such different organisms suggests it may be a basic part of how cells work.",
-    "everyday": "Clumps of alpha-synuclein are linked to Parkinson’s disease, which affects movement and millions of people worldwide. Knowing how cells naturally clear these clumps could help researchers look for ways to support that process in future. However, this is basic research in cells. It does not show that a treatment based on this enzyme would work in people with Parkinson’s disease."
+    "clever": "Inside our cells, some proteins can clump together, and alpha-synuclein is one of them. Cells have their own clean-up systems for breaking such clumps down. The team found that an enzyme known for a different job, adding small chemical tags to other proteins, also helps pull these clumps apart so the cell can dispose of them. They saw this with the yeast enzyme Hmt1 and with its human counterpart, PRMT1, in mammalian cells. Surprisingly, the enzyme did not need its usual tagging activity to do this. Versions with that activity switched off worked as well or better, and so did drugs that block it. Finding the same role in such different organisms suggests it may be a basic part of how cells work.",
+    "everyday": "Clumps of alpha-synuclein are linked to Parkinson’s disease, which affects movement and millions of people worldwide. Knowing how cells naturally clear these clumps could help researchers look for ways to support that process in future. However, this is basic research in cells. It does not show that a treatment based on this enzyme would work in people with Parkinson’s disease.",
+    "cardLab": "Purusharth I. Rajyaguru",
+    "team": "Purusharth I. Rajyaguru’s lab, Department of Biochemistry, Indian Institute of Science (corresponding author), with Gaurav Srivastava."
   },
   {
     "id": "cloud",
@@ -159,7 +164,7 @@
       }
     ],
     "journal": "Atmospheric Research",
-    "first": "S. S. Patil",
+    "first": "Sachin S. Patil",
     "firstRole": "IITM, Pune",
     "title": "How particle size and chemistry shape cloud formation in the Western Ghats",
     "summary": "A long-term atmospheric dataset is used to investigate how aerosol properties relate to cloud condensation nuclei at a high-altitude site.",
@@ -177,6 +182,8 @@
     "slug": "aerosols-cloud-formation-western-ghats-iitm",
     "posted": "2026-12-29",
     "clever": "Every cloud droplet forms around a tiny particle in the air, such as dust, sea salt or smoke. These particles are called aerosols, and only some of them become the seeds of droplets. The team used long-term measurements from a high-altitude site in the Western Ghats to study which particles succeed, looking at both their size and what they are made of. Long records like this are valuable because they capture many seasons and conditions, not just a single day.",
-    "everyday": "The Western Ghats shape the monsoon rains that many people in western and southern India rely on. Knowing which particles help clouds form brings researchers closer to understanding how pollution and natural dust may affect local weather and rainfall. However, we have described this study from its summary and the institute’s listing. We will add detailed results once we have reviewed the full paper."
+    "everyday": "The Western Ghats shape the monsoon rains that many people in western and southern India rely on. Knowing which particles help clouds form brings researchers closer to understanding how pollution and natural dust may affect local weather and rainfall. However, we have described this study from its summary and the institute’s listing. We will add detailed results once we have reviewed the full paper.",
+    "cardLab": "Subrata Mukherjee",
+    "cardLabLabel": "Corresponding author"
   }
 ]

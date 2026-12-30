@@ -60,7 +60,7 @@ article_css = '''<style>
 .article h2{font-size:clamp(24px,3.6vw,30px);margin:32px 0 10px}
 .article p{line-height:1.7}
 .summary-card{margin:34px 0 0}.summary-card img{width:100%;height:auto;border:1px solid var(--line);display:block}
-.summary-card figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.summary-card{max-width:560px}.summary-card figcaption{font-size:14px;color:var(--muted);margin-top:8px}.card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .copy-status{font-size:14px;color:var(--muted);min-height:20px}
 </style>'''
 
@@ -112,9 +112,12 @@ def story_page(x):
     src = x.get('source')
     srcbtn = f'<a class="button secondary" href="{E(src)}" target="_blank" rel="noopener">Research news source</a>' if src and src != doi else ''
     b += f'<div class="actions">{srcbtn}<button class="button secondary" id="copy">Copy story link</button><div class="social"><span>Share</span>{soc}</div></div><p class="copy-status" id="copystatus" aria-live="polite"></p>'
-    b += (f'<figure class="summary-card"><img src="card.png" width="1200" height="630" loading="lazy" alt="Summary card: {E(x["title"])}. {E(x["institutions"][0]["name"])}, {E(x["journal"])}, {E(x["date"])}.">'
-          f'<figcaption>Summary card. Free to share with a link to this page.</figcaption></figure>')
-    script = f'''<script>document.getElementById('copy').onclick=async()=>{{const s=document.getElementById('copystatus');try{{await navigator.clipboard.writeText('{url}');s.textContent='Story link copied.'}}catch(e){{s.textContent='Link: {url}'}}}}</script>'''
+    b += (f'<figure class="summary-card"><img src="card-square.png" width="1080" height="1080" loading="lazy" alt="Summary card: {E(x["title"])}. {E(x["institutions"][0]["name"])}, {E(x["journal"])}, {E(x["date"])}.">'
+          f'<figcaption>Summary card. Free to share with a link to this page.</figcaption>'
+          f'<div class="card-actions"><button class="button" id="sharecard">Share card</button><a class="button secondary" href="card-square.png" download="sci-chameleon-{x["slug"]}.png">Download card</a></div>'
+          f'<p class="copy-status" id="cardstatus" aria-live="polite"></p></figure>')
+    script = f'''<script>document.getElementById('copy').onclick=async()=>{{const s=document.getElementById('copystatus');try{{await navigator.clipboard.writeText('{url}');s.textContent='Story link copied.'}}catch(e){{s.textContent='Link: {url}'}}}};
+document.getElementById('sharecard').onclick=async()=>{{const s=document.getElementById('cardstatus');try{{const r=await fetch('card-square.png');const f=new File([await r.blob()],'sci-chameleon-{x["slug"]}.png',{{type:'image/png'}});const d={{files:[f],title:{json.dumps(x["title"])},text:{json.dumps(x["title"]+" ")}+'{url}'}};if(navigator.canShare&&navigator.canShare(d)){{await navigator.share(d)}}else{{const a=document.createElement('a');a.href='card-square.png';a.download=f.name;a.click();s.textContent='Your device cannot share images directly, so the card was downloaded instead.'}}}}catch(e){{if(e.name!=='AbortError')s.textContent='Sharing did not work. Use Download card instead.'}}}};</script>'''
     return f'<!doctype html><html lang="en"><head>{meta}{head_css}{article_css}</head><body>{header}<main><article class="article">{b}</article></main>{footer}{script}</body></html>'
 
 for x in stories:
@@ -128,31 +131,94 @@ open(os.path.join(ROOT, 'public/sitemap.xml'), 'w').write('<?xml version="1.0" e
 open(os.path.join(ROOT, 'public/robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 
 # ---------- summary-card images ----------
+# One design (approved 30 Dec 2026): colour gradient by topic, logo badge, theme word in a circle,
+# title, lab and first author(s), full journal name and date. Square for posting, wide for link previews.
+THEMES = {
+    'Chemistry':   ('#008f83', '#00a99a', '#5fb33a', '#f5a800', '#3d2c05', '#ff6b3d'),
+    'Health':      ('#a63d24', '#c9512d', '#d9822a', '#00a99a', '#ffffff', '#f5a800'),
+    'Environment': ('#2a6e2e', '#3f8f33', '#00a99a', '#f5a800', '#3d2c05', '#ff6b3d'),
+    'Physics':     ('#1d4a86', '#2a68ad', '#00a99a', '#f5a800', '#3d2c05', '#ff6b3d'),
+}
+def card_people(x):
+    out = []
+    if x.get('cardLab'):
+        out.append((x.get('cardLabLabel', 'Lab'), x['cardLab']))
+    out.append(('Co-first authors' if ' and ' in x['first'] else 'First author', x['first']))
+    return out
+
+def theme_lines(v):
+    w = E(v).split(' ')
+    if '&amp;' in w:
+        i = w.index('&amp;') + 1
+    else:
+        i = (len(w) + 1) // 2
+    return ' '.join(w[:i]) + ('<br>' + ' '.join(w[i:]) if w[i:] else '')
+
+def card_html(x, logo, logo_css, square):
+    g1, g2, g3, circ, circtext, dot = THEMES.get(x['topic'], THEMES['Chemistry'])
+    W, H = (1080, 1080) if square else (1200, 630)
+    inst = x['institutions'][0]['name']
+    who = ''.join(f'<div class="p"><div class="lbl">{E(l)}</div><div class="nm">{E(n)}</div></div>' for l, n in card_people(x))
+    if square:
+        lay = f"""
+.c{{padding:80px}}.logo{{font-size:50px;padding:16px 26px 20px}}
+.blob{{right:-140px;top:-120px;width:520px;height:520px}}
+.theme{{right:70px;top:120px;width:330px;font-size:56px}}
+.dot{{right:330px;top:330px;width:70px;height:70px}}
+.ring{{left:-120px;bottom:-160px;width:420px;height:420px;border-width:22px}}
+.pill{{margin-top:140px;font-size:20px;padding:12px 26px}}
+h1{{margin-top:34px;font-size:76px;max-width:920px}}
+.who{{left:80px;right:80px;bottom:150px;padding-top:26px}}.who .p+.p{{margin-top:16px}}
+.lbl{{font-size:17px}}.nm{{font-size:34px}}
+.foot{{left:80px;right:80px;bottom:62px;font-size:25px}}"""
+    else:
+        lay = f"""
+.c{{padding:52px 64px}}.logo{{font-size:38px;padding:12px 20px 15px}}
+.blob{{right:-110px;top:-150px;width:440px;height:440px}}
+.theme{{right:40px;top:70px;width:270px;font-size:44px}}
+.dot{{right:250px;top:215px;width:54px;height:54px}}
+.ring{{left:-140px;bottom:-200px;width:380px;height:380px;border-width:18px}}
+.pill{{margin-top:34px;font-size:16px;padding:9px 20px}}
+h1{{margin-top:20px;font-size:54px;max-width:780px}}
+.who{{left:64px;right:64px;bottom:108px;padding-top:16px;display:flex;gap:48px}}
+.lbl{{font-size:14px}}.nm{{font-size:25px}}
+.foot{{left:64px;right:64px;bottom:40px;font-size:20px}}"""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{logo_css}
+*{{box-sizing:border-box}}body{{margin:0}}.sr{{display:none}}
+.c{{width:{W}px;height:{H}px;position:relative;overflow:hidden;color:#fff;font-family:Arial,'Liberation Sans',sans-serif;background:linear-gradient(150deg,{g1} 0%,{g2} 45%,{g3} 100%)}}
+.logo{{display:inline-block;background:#fffdf5;border-radius:16px;color:#292a25;font-family:Georgia,'Liberation Serif',serif;font-weight:bold;letter-spacing:-1.5px;line-height:1;position:relative;z-index:3}}.logo .mark{{color:#785b16}}
+.blob,.dot,.ring{{position:absolute;border-radius:50%}}.blob{{background:{circ};opacity:.92}}.dot{{background:{dot}}}.ring{{border-style:solid;border-color:rgba(255,255,255,.12)}}
+.theme{{position:absolute;text-align:center;color:{circtext};font-family:Georgia,'Liberation Serif',serif;font-style:italic;line-height:1.02;z-index:2}}
+.pill{{display:block;width:fit-content;background:#fff;color:{g1};border-radius:40px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;position:relative;z-index:3}}
+h1{{font-family:Georgia,'Liberation Serif',serif;font-weight:400;line-height:1.12;margin-bottom:0;position:relative;z-index:3}}
+.who{{position:absolute;border-top:5px solid {circ if circ!='#00a99a' else '#ffd166'};z-index:3}}
+.lbl{{letter-spacing:.14em;text-transform:uppercase;font-weight:bold;color:#ffd166}}.nm{{font-weight:bold;line-height:1.25;margin-top:4px}}
+.foot{{position:absolute;display:flex;justify-content:space-between;align-items:end;line-height:1.35;z-index:3}}
+{lay}</style></head><body><div class="c"><div class="ring"></div><div class="blob"></div><div class="dot"></div>
+<div class="theme">{theme_lines(x["visual"])}</div>
+<div class="logo">{logo}</div><div class="pill">{E(x["topic"])} · {E(inst)}</div><h1>{E(x["title"])}</h1>
+<div class="who">{who}</div>
+<div class="foot"><span><b>{E(x["journal"])}</b><br>{label(x)}{E(x["date"])}</span><b style="white-space:nowrap">sci-chameleon.com</b></div></div></body></html>"""
+
+FIT = """() => { const h = document.querySelector('h1'), w = document.querySelector('.who');
+  let f = parseFloat(getComputedStyle(h).fontSize);
+  while (h.getBoundingClientRect().bottom > w.getBoundingClientRect().top - 24 && f > 30) { f -= 2; h.style.fontSize = f + 'px'; }
+  return f; }"""
+
 if '--cards' in sys.argv:
     import asyncio
     from playwright.async_api import async_playwright
     logo = re.search(r'<a class="brand" href="#home">(.*?)</a>', tpl, re.S).group(1)
     logo_css = ''.join(re.findall(r'\.c[sn](?:,\.cn)?\{[^}]*\}', tpl))
-    def card_html(x):
-        inst = x['institutions'][0]['name']
-        return f'''<!doctype html><html><head><meta charset="utf-8"><style>{logo_css}
-body{{margin:0}}.c{{width:1200px;height:630px;box-sizing:border-box;background:#fffdf5;position:relative;overflow:hidden;font-family:Georgia,'Liberation Serif',serif;color:#292a25;padding:64px 80px 56px;display:flex;flex-direction:column}}
-.c::before{{content:"";position:absolute;inset:0 0 auto 0;height:14px;background:#d5ad47}}
-.rings{{position:absolute;right:-160px;bottom:-200px;width:620px;height:620px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 26px,#d5ad4733 27px 29px,transparent 30px 52px)}}
-.logo{{font-weight:bold;font-size:44px;letter-spacing:-1px;line-height:1}}.logo .mark{{color:#785b16}}.sr{{display:none}}
-.eyebrow{{margin-top:54px;font:bold 22px Arial,'Liberation Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#785b16}}
-h1{{font-weight:400;font-size:62px;line-height:1.08;margin:18px 0 0;max-width:960px;position:relative}}
-.foot{{margin-top:auto;display:flex;justify-content:space-between;align-items:end;font:24px Arial,'Liberation Sans',sans-serif;color:#5c5a50;position:relative}}
-.foot b{{color:#292a25}}</style></head><body><div class="c"><div class="rings"></div><div class="logo">{logo}</div>
-<div class="eyebrow">{E(x["topic"])} · {E(inst)}</div><h1>{E(x["title"])}</h1>
-<div class="foot"><div><b>{E(x["journal"])}</b><br>{label(x)}{E(x["date"])}</div><div><b>sci-chameleon.com</b></div></div></div></body></html>'''
     async def run():
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-            pg = await b.new_page(viewport={'width': 1200, 'height': 630})
-            for x in stories:
-                await pg.set_content(card_html(x))
-                await pg.screenshot(path=os.path.join(ROOT, 'public/stories', x['slug'], 'card.png'))
+            for square, (w, h), name in [(True, (1080, 1080), 'card-square.png'), (False, (1200, 630), 'card.png')]:
+                pg = await b.new_page(viewport={'width': w, 'height': h})
+                for x in stories:
+                    await pg.set_content(card_html(x, logo, logo_css, square))
+                    await pg.evaluate(FIT)
+                    await pg.screenshot(path=os.path.join(ROOT, 'public/stories', x['slug'], name))
             await b.close()
     asyncio.run(run())
 
