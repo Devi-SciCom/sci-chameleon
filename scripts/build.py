@@ -55,7 +55,7 @@ footer = tpl[tpl.index('<footer>'):tpl.index('</footer>') + 9]
 article_css = '''<style>
 .article{max-width:780px;margin:0 auto;padding:34px 0 60px}
 .crumbs{font-size:15px;margin:0 0 6px}.crumbs a{color:var(--gold-deep)}
-.article h1{font-size:clamp(34px,5.6vw,52px);line-height:1.08;margin:12px 0 14px}
+.article h1{font-size:clamp(34px,5.6vw,52px);line-height:1.18;letter-spacing:0;margin:12px 0 14px}
 .standfirst{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 6px}
 .article h2{font-size:clamp(24px,3.6vw,30px);margin:32px 0 10px}
 .article p{line-height:1.7}
