@@ -54,7 +54,7 @@ footer = tpl[tpl.index('<footer>'):tpl.index('</footer>') + 9]
 
 article_css = '''<style>
 .article{max-width:780px;margin:0 auto;padding:34px 0 60px}
-.crumbs{font-size:15px;margin:0 0 6px}.crumbs a{color:var(--gold-deep)}
+.crumbs{font-size:15px;margin:0 0 6px}a.go{color:#007a70;font-weight:600;text-decoration:none;display:inline-block;padding:6px 0}a.go .t{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#8fd6cf;text-underline-offset:5px}a.go:hover .t,a.go:focus-visible .t{text-decoration-color:#007a70}a.go .arr{display:inline-block;transition:transform .15s}a.go:hover .arr{transform:translateX(3px)}.crumbs a.go:hover .arr{transform:translateX(-3px)}
 .article h1{font-size:clamp(34px,5.6vw,52px);line-height:1.18;letter-spacing:0;margin:12px 0 14px}
 .standfirst{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 6px}
 .article h2{font-size:clamp(24px,3.6vw,30px);margin:32px 0 10px}
@@ -85,7 +85,7 @@ def story_page(x):
             f'<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff2c4">{favicon}'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>')
 
-    b = f'<p class="crumbs"><a href="/">← Latest research</a></p><span class="topic">{E(x["topic"])}</span>'
+    b = f'<p class="crumbs"><a class="go" href="/"><span class="arr" aria-hidden="true">←</span> <span class="t">Latest research</span></a></p><span class="topic">{E(x["topic"])}</span>'
     b += f'<h1>{E(x["title"])}</h1><p class="standfirst">{E(x["summary"])}</p>'
     inst = ' · '.join(link(i['url'], i['name']) for i in x['institutions'])
     b += (f'<div class="paper-box"><div class="paper-line"><b>{E(x["journal"])}</b> · {E(x["dateType"])}: {E(x["date"])}</div>'
@@ -95,7 +95,7 @@ def story_page(x):
     lab = x.get('lab')
     b += f'<section class="lab-box{"" if lab else " nolab"}"><div class="eyebrow">{"Meet the lab" if lab else "The team"}</div>'
     if lab:
-        b += f'<h4>{E(lab["name"])}</h4><p class="meta">{E(lab["role"])}</p><p>{E(lab["expertise"])}</p><p>{link(lab["url"], lab.get("urlLabel") or "Visit the lab page →")}</p>'
+        b += f'<h4>{E(lab["name"])}</h4><p class="meta">{E(lab["role"])}</p><p>{E(lab["expertise"])}</p><p><a class="go" href="{E(lab["url"])}" target="_blank" rel="noopener"><span class="t">{E((lab.get("urlLabel") or "Visit the lab page").replace("→", "").strip())}</span> <span class="arr" aria-hidden="true">→</span></a></p>'
     elif x.get('team'):
         b += f'<p>{E(x["team"])}</p>'
     fl = 'Co-first authors:' if ' and ' in x['first'] else 'First author:'
