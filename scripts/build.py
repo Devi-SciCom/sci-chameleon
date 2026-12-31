@@ -91,7 +91,7 @@ def story_page(x):
     b += (f'<div class="paper-box"><div class="paper-line"><b>{E(x["journal"])}</b> · {E(x["dateType"])}: {E(x["date"])}</div>'
           f'<div class="paper-line">DOI: {link(doi, x["doi"])}</div><div class="paper-line"><b>Institutions:</b> {inst}</div>'
           f'<a class="button" href="{doi}" target="_blank" rel="noopener">Read the original publication</a></div>')
-    b += f'<h2>What did the researchers find?</h2><p>{E(x["finding"])}</p><h2>Why is this idea clever?</h2><p>{E(x["clever"])}</p><h2>What could it mean for everyday life?</h2><p>{E(x["everyday"])}</p>'
+    b += f'<h2>What did the researchers find?</h2><p>{E(x["finding"])}</p><h2>How does it work?</h2><p>{E(x["clever"])}</p><h2>What could it mean for everyday life?</h2><p>{E(x["everyday"])}</p>'
     lab = x.get('lab')
     b += f'<section class="lab-box{"" if lab else " nolab"}"><div class="eyebrow">{"Meet the lab" if lab else "The team"}</div>'
     if lab:
